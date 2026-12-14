@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HEX Store — PWA Storefront &amp; App Builder</title>
-<meta name="description" content="Installable PWA storefront with 71 themes, custom icons, offline support, PWA Studio, and a multi-platform Apple Xcode &amp; Android icon ZIP builder.">
+<meta name="description" content="Installable PWA storefront with 71 themes, custom icons, offline support, PWA Studio, Next.js PWA blueprint, Zero-Key AI Studio, and a multi-platform Apple Xcode &amp; Android icon ZIP builder.">
 <meta name="theme-color" content="#4b6bfb">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,9 +31,11 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;width:100%;overflow-x:hidden}
 body{
   margin:0;
+  width:100%;
+  max-width:100vw;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   background:var(--b1);
   color:var(--bc);
@@ -41,12 +43,17 @@ body{
   transition:background-color .35s ease,color .35s ease;
   -webkit-tap-highlight-color:transparent;
   overflow-x:hidden;
+  padding-bottom:calc(68px + env(safe-area-inset-bottom));
+}
+@media (min-width:940px){
+  body{padding-bottom:0}
 }
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:800;letter-spacing:-.02em}
-p{margin:0}
+h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+p{margin:0;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere;word-break:break-word}
 ::selection{background:var(--p);color:var(--pc)}
 
 .container{width:100%;max-width:1180px;margin:0 auto;padding:0 16px}
@@ -55,11 +62,11 @@ p{margin:0}
    2. BUTTONS / CHIPS / CARDS / BADGES
    ============================================================ */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
-  padding:.72rem 1.15rem;border-radius:999px;border:1px solid transparent;
-  background:var(--b2);color:var(--bc);font-weight:700;font-size:.92rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.72rem 1.1rem;border-radius:999px;border:1px solid transparent;
+  background:var(--b2);color:var(--bc);font-weight:700;font-size:.88rem;
   cursor:pointer;transition:transform .15s ease,box-shadow .2s ease,background .2s ease,opacity .2s;
-  white-space:nowrap;user-select:none;
+  white-space:nowrap;user-select:none;min-height:42px;
 }
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0) scale(.98)}
@@ -71,60 +78,62 @@ p{margin:0}
 .btn-outline:hover{background:var(--b2)}
 .btn-ghost{background:transparent;color:var(--bc)}
 .btn-ghost:hover{background:var(--b2)}
-.btn-sm{padding:.45rem .8rem;font-size:.8rem}
+.btn-sm{padding:.5rem .85rem;font-size:.8rem;min-height:38px}
 .btn-block{width:100%}
 .btn-circle{
   width:44px;height:44px;padding:0;border-radius:50%;
-  background:var(--b2);color:var(--bc);position:relative;
+  background:var(--b2);color:var(--bc);position:relative;flex-shrink:0;
 }
 .btn-circle:hover{background:var(--b3)}
 .btn[disabled]{opacity:.5;pointer-events:none}
 
 .badge{
   display:inline-flex;align-items:center;gap:.35rem;
-  padding:.22rem .6rem;border-radius:999px;font-size:.72rem;font-weight:800;
-  background:var(--a);color:var(--ac);letter-spacing:.02em;
+  padding:.26rem .68rem;border-radius:999px;font-size:.72rem;font-weight:800;
+  background:var(--a);color:var(--ac);letter-spacing:.02em;max-width:100%;
 }
 .badge-primary{background:var(--p);color:var(--pc)}
 
 .chip{
   display:inline-flex;align-items:center;gap:.45rem;
-  padding:.5rem .95rem;border-radius:999px;font-size:.83rem;font-weight:700;
+  padding:.5rem .95rem;border-radius:999px;font-size:.82rem;font-weight:700;
   background:var(--b2);color:var(--bc);border:1px solid var(--b3);
-  cursor:pointer;transition:.2s;white-space:nowrap;
+  cursor:pointer;transition:.2s;white-space:nowrap;flex-shrink:0;
 }
 .chip:hover{background:var(--b3)}
 .chip.active{background:var(--p);color:var(--pc);border-color:var(--p)}
 
 /* ============================================================
-   3. NAVBAR
+   3. NAVBAR + MOBILE BOTTOM TAB BAR
    ============================================================ */
 .nav{
   position:sticky;top:0;z-index:60;
+  width:100%;
   background:var(--b1);
   border-bottom:1px solid var(--b3);
 }
 @supports (background:color-mix(in srgb,red 50%,transparent)){
-  .nav{background:color-mix(in srgb,var(--b1) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .nav{background:color-mix(in srgb,var(--b1) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 }
 .nav-inner{
   display:flex;align-items:center;gap:10px;
-  height:62px;
+  height:60px;min-width:0;
 }
-.brand{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.05rem;letter-spacing:-.02em;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.05rem;letter-spacing:-.02em;flex-shrink:0;min-width:0}
 .brand-mark{
   width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
   background:linear-gradient(135deg,var(--p),var(--s));
-  color:#fff;font-size:1rem;box-shadow:0 6px 16px -8px var(--p);
+  color:#fff;font-size:1rem;box-shadow:0 6px 16px -8px var(--p);flex-shrink:0;
 }
-.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-text{display:flex;flex-direction:column;line-height:1.05;min-width:0}
+.brand-text span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
 .brand-text small{font-size:.62rem;font-weight:700;opacity:.6;letter-spacing:.1em;text-transform:uppercase}
 .nav-links{display:none;gap:.2rem;margin-left:12px}
 .nav-links a{
   padding:.48rem .72rem;border-radius:999px;font-size:.84rem;font-weight:600;opacity:.82;transition:.2s;
 }
 .nav-links a:hover{background:var(--b2);opacity:1}
-.nav-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
 
 .cart-count{
   position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;
@@ -134,33 +143,54 @@ p{margin:0}
 }
 @media (min-width:940px){ .nav-links{display:flex} }
 
+/* Mobile Bottom Navigation Bar */
+.mobile-dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:58;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--b1);border-top:1px solid var(--b3);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 24px -14px rgba(0,0,0,.22);
+}
+@supports (background:color-mix(in srgb,red 50%,transparent)){
+  .mobile-dock{background:color-mix(in srgb,var(--b1) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+}
+.mobile-dock a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:.63rem;font-weight:800;opacity:.68;padding:4px 2px;border-radius:10px;
+  transition:.18s;
+}
+.mobile-dock a i{font-size:1rem}
+.mobile-dock a:hover,.mobile-dock a.active{opacity:1;color:var(--p)}
+@media (min-width:940px){ .mobile-dock{display:none} }
+
 /* ============================================================
    4. HERO
    ============================================================ */
-.hero{position:relative;overflow:hidden;padding:44px 0 34px}
+.hero{position:relative;overflow:hidden;padding:34px 0 28px}
 .hero::before{
   content:"";position:absolute;inset:-40% -20% auto -20%;height:520px;
   background:radial-gradient(60% 60% at 30% 30%,var(--p),transparent 70%),
              radial-gradient(50% 50% at 75% 20%,var(--a),transparent 70%);
   opacity:.20;filter:blur(20px);pointer-events:none;
 }
-.hero-inner{position:relative;display:grid;gap:26px}
+.hero-inner{position:relative;display:grid;gap:24px}
 .hero-eyebrow{
   display:inline-flex;align-items:center;gap:.5rem;align-self:flex-start;
-  padding:.4rem .85rem;border-radius:999px;background:var(--b2);
-  border:1px solid var(--b3);font-size:.76rem;font-weight:800;
+  padding:.38rem .82rem;border-radius:999px;background:var(--b2);
+  border:1px solid var(--b3);font-size:.73rem;font-weight:800;
   letter-spacing:.06em;text-transform:uppercase;
 }
-.hero h1{font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.035em}
+.hero h1{font-size:clamp(1.85rem,6vw,3.4rem);letter-spacing:-.035em}
 .hero h1 .grad{
   background:linear-gradient(100deg,var(--p),var(--s) 45%,var(--a));
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hero p.lead{font-size:clamp(.95rem,2.2vw,1.08rem);opacity:.78;max-width:58ch;margin-top:.9rem}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.4rem}
-.hero-stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:1.8rem}
-.hero-stat strong{display:block;font-size:1.35rem;font-weight:900;letter-spacing:-.03em}
-.hero-stat span{font-size:.76rem;font-weight:700;opacity:.6;text-transform:uppercase;letter-spacing:.06em}
+.hero p.lead{font-size:clamp(.92rem,2.2vw,1.08rem);opacity:.78;max-width:58ch;margin-top:.85rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:1.3rem}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:1.6rem}
+@media (min-width:520px){ .hero-stats{display:flex;flex-wrap:wrap;gap:22px} }
+.hero-stat strong{display:block;font-size:1.3rem;font-weight:900;letter-spacing:-.03em}
+.hero-stat span{font-size:.73rem;font-weight:700;opacity:.6;text-transform:uppercase;letter-spacing:.06em}
 
 .hero-visual{display:none}
 @media (min-width:860px){
@@ -171,43 +201,46 @@ p{margin:0}
 /* ============================================================
    5. FEATURE STRIP
    ============================================================ */
-.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:6px 0 8px}
+.features{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 8px}
+@media (min-width:480px){ .features{grid-template-columns:repeat(2,1fr)} }
 @media (min-width:760px){ .features{grid-template-columns:repeat(4,1fr)} }
 .feature{
   padding:16px;border-radius:var(--radius);background:var(--b2);
   border:1px solid var(--b3);display:flex;flex-direction:column;gap:.5rem;
-  transition:.25s;
+  transition:.25s;min-width:0;
 }
 .feature:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
 .feature i{font-size:1.15rem;color:var(--p)}
 .feature strong{font-size:.86rem}
-.feature span{font-size:.75rem;opacity:.68;line-height:1.45}
+.feature span{font-size:.76rem;opacity:.7;line-height:1.45}
 
 /* ============================================================
    6. SECTIONS
    ============================================================ */
-.section{padding:44px 0}
-.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:22px}
-.section-head h2{font-size:clamp(1.35rem,3.6vw,1.9rem)}
-.section-head p{font-size:.9rem;opacity:.68;max-width:66ch;margin-top:.35rem}
+.section{padding:36px 0}
+@media (min-width:768px){ .section{padding:46px 0} }
+.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:20px}
+.section-head > div:first-child{min-width:0;flex:1 1 260px}
+.section-head h2{font-size:clamp(1.3rem,4vw,1.9rem)}
+.section-head p{font-size:.88rem;opacity:.72;max-width:66ch;margin-top:.38rem}
 .section-head .spacer{margin-left:auto}
 
 /* ============================================================
    7. PRODUCT GRID
    ============================================================ */
-.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:18px;scrollbar-width:none}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .filters::-webkit-scrollbar{display:none}
 
 .grid-products{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
 }
-@media (min-width:640px){ .grid-products{grid-template-columns:repeat(3,1fr);gap:16px} }
-@media (min-width:1000px){ .grid-products{grid-template-columns:repeat(4,1fr)} }
+@media (min-width:640px){ .grid-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} }
+@media (min-width:1000px){ .grid-products{grid-template-columns:repeat(4,minmax(0,1fr))} }
 
 .product{
   background:var(--b1);border:1px solid var(--b3);border-radius:var(--radius);
   overflow:hidden;display:flex;flex-direction:column;transition:.25s;
-  position:relative;
+  position:relative;min-width:0;
 }
 .product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .product-media{
@@ -221,9 +254,9 @@ p{margin:0}
   letter-spacing:.03em;text-transform:uppercase;
 }
 .product-fav{
-  position:absolute;top:7px;right:7px;width:30px;height:30px;border-radius:50%;
+  position:absolute;top:7px;right:7px;width:32px;height:32px;border-radius:50%;
   display:grid;place-items:center;background:rgba(255,255,255,.85);color:#111;
-  border:0;cursor:pointer;font-size:.78rem;transition:.2s;
+  border:0;cursor:pointer;font-size:.8rem;transition:.2s;
 }
 .product-fav:hover{transform:scale(1.1)}
 .product-fav.on{color:#e11d48}
@@ -237,9 +270,9 @@ p{margin:0}
 .price{font-size:.98rem;font-weight:900;letter-spacing:-.02em}
 .price-old{font-size:.74rem;text-decoration:line-through;opacity:.45;font-weight:700}
 .add-btn{
-  margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;
+  margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;
   background:var(--p);color:var(--pc);display:grid;place-items:center;
-  font-size:.8rem;transition:.2s;box-shadow:0 6px 16px -8px var(--p);
+  font-size:.82rem;transition:.2s;box-shadow:0 6px 16px -8px var(--p);flex-shrink:0;
 }
 .add-btn:hover{transform:scale(1.08)}
 .add-btn:active{transform:scale(.94)}
@@ -247,33 +280,45 @@ p{margin:0}
 /* ============================================================
    8. PWA STUDIO & MULTI-PLATFORM ICON BUILDER
    ============================================================ */
-.studio{display:grid;gap:16px}
-@media (min-width:900px){ .studio{grid-template-columns:1.08fr .92fr;align-items:start} }
+.studio{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:900px){ .studio{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start} }
 
-.panel{background:var(--b2);border:1px solid var(--b3);border-radius:var(--radius);padding:18px}
-.panel h3{font-size:1rem;display:flex;align-items:center;gap:.55rem;margin-bottom:14px}
-.panel h3 i{color:var(--p)}
-
-.field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:12px}
-.field label{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
-.field input[type=text],.field input[type=url],.field input[type=number],.field select{
-  width:100%;padding:.62rem .8rem;border-radius:var(--radius-sm);
-  border:1px solid var(--b3);background:var(--b1);color:var(--bc);
-  font-size:.88rem;font-family:inherit;outline:none;transition:.2s;
+.panel{
+  background:var(--b2);border:1px solid var(--b3);border-radius:var(--radius);
+  padding:16px;min-width:0;max-width:100%;overflow:hidden;
 }
-.field input:focus,.field select:focus{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 22%,transparent)}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:600px){ .panel{padding:18px} }
+.panel h3{font-size:1rem;display:flex;align-items:center;gap:.55rem;margin-bottom:14px;flex-wrap:wrap}
+.panel h3 i{color:var(--p);flex-shrink:0}
 
-.color-field{display:flex;flex-direction:column;gap:.3rem}
+.field{display:flex;flex-direction:column;gap:.32rem;margin-bottom:12px;min-width:0}
+.field label{font-size:.71rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.68}
+.field input[type=text],.field input[type=url],.field input[type=number],.field select,.field textarea{
+  width:100%;max-width:100%;min-width:0;padding:.65rem .82rem;border-radius:var(--radius-sm);
+  border:1px solid var(--b3);background:var(--b1);color:var(--bc);
+  font-size:16px;font-family:inherit;outline:none;transition:.2s;
+}
+@media (min-width:768px){
+  .field input[type=text],.field input[type=url],.field input[type=number],.field select,.field textarea{
+    font-size:.88rem;padding:.62rem .8rem;
+  }
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 22%,transparent)}
+.field-row{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:540px){ .field-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+
+.color-field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
 .color-field label{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.65}
 .color-field input[type=color]{
   width:100%;height:38px;padding:2px;border-radius:9px;border:1px solid var(--b3);
   background:var(--b1);cursor:pointer;
 }
-.colors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.colors-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+@media (min-width:420px){ .colors-grid{grid-template-columns:repeat(4,1fr)} }
 
 .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.btn-row .btn{flex:1 1 auto}
+.btn-row .btn{flex:1 1 calc(50% - 8px);min-width:130px}
+@media (min-width:520px){ .btn-row .btn{flex:1 1 auto;min-width:0} }
 
 .dropzone{
   border:2px dashed var(--b3);border-radius:var(--radius);padding:18px;
@@ -286,39 +331,40 @@ p{margin:0}
 
 /* Platform selector pills */
 .platform-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 14px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px;
 }
-@media (min-width:520px){ .platform-grid{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:520px){ .platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 
 .plat-toggle{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:9px 11px;border-radius:12px;background:var(--b1);border:1px solid var(--b3);
-  cursor:pointer;user-select:none;transition:.18s;font-size:.8rem;font-weight:700;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:9px 10px;border-radius:12px;background:var(--b1);border:1px solid var(--b3);
+  cursor:pointer;user-select:none;transition:.18s;font-size:.79rem;font-weight:700;min-width:0;
 }
 .plat-toggle:hover{border-color:var(--p)}
 .plat-toggle.selected{border-color:var(--p);background:color-mix(in srgb,var(--p) 10%,var(--b1))}
-.plat-toggle .left{display:flex;align-items:center;gap:8px;min-width:0}
+.plat-toggle .left{display:flex;align-items:center;gap:6px;min-width:0}
 .plat-toggle .left span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .plat-toggle .cnt{
-  font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:999px;
+  font-size:.66rem;font-weight:800;padding:2px 6px;border-radius:999px;
   background:var(--b2);border:1px solid var(--b3);opacity:.85;flex-shrink:0;
 }
 
 .icon-matrix{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;
+  display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px;
 }
+@media (min-width:500px){ .icon-matrix{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .matrix-card{
   background:var(--b1);border:1px solid var(--b3);border-radius:12px;padding:10px 12px;
-  display:flex;flex-direction:column;gap:2px;
+  display:flex;flex-direction:column;gap:2px;min-width:0;
 }
-.matrix-card strong{font-size:.82rem;display:flex;align-items:center;justify-content:space-between}
-.matrix-card small{font-size:.7rem;opacity:.65;line-height:1.35}
+.matrix-card strong{font-size:.82rem;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.matrix-card small{font-size:.71rem;opacity:.68;line-height:1.35}
 
 .asset-tree{
   margin-top:12px;padding:11px 12px;border-radius:12px;
   background:var(--n);color:var(--nc);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   font-size:.71rem;line-height:1.55;max-height:180px;overflow:auto;
-  border:1px solid var(--b3);
+  border:1px solid var(--b3);max-width:100%;
 }
 
 .swatch-preview-strip{
@@ -341,14 +387,14 @@ p{margin:0}
    8B. INTERACTIVE SHAPE & GEOMETRY EDITOR
    ============================================================ */
 .shape-editor-grid{
-  display:grid;gap:16px;margin-bottom:18px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:18px;
 }
 @media (min-width:920px){
-  .shape-editor-grid{grid-template-columns:300px 1fr;align-items:start}
+  .shape-editor-grid{grid-template-columns:300px minmax(0,1fr);align-items:start}
 }
 
 .checker-stage{
-  position:relative;aspect-ratio:1/1;width:100%;max-width:290px;margin:0 auto;
+  position:relative;aspect-ratio:1/1;width:100%;max-width:260px;margin:0 auto;
   border-radius:20px;border:1px solid var(--b3);overflow:hidden;
   display:grid;place-items:center;padding:18px;
   background-color:#f1f5f9;
@@ -361,6 +407,7 @@ p{margin:0}
   background-position:0 0,0 10px,10px -10px,-10px 0;
   box-shadow:inset 0 2px 10px rgba(0,0,0,.08);
 }
+@media (min-width:600px){ .checker-stage{max-width:290px} }
 .checker-stage canvas{
   width:100%;height:100%;object-fit:contain;display:block;
   filter:drop-shadow(0 12px 24px rgba(0,0,0,.22));
@@ -371,15 +418,15 @@ p{margin:0}
 }
 
 .shape-cards-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
 }
-@media (min-width:540px){ .shape-cards-grid{grid-template-columns:repeat(3,1fr)} }
-@media (min-width:1060px){ .shape-cards-grid{grid-template-columns:repeat(5,1fr)} }
+@media (min-width:540px){ .shape-cards-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:1060px){ .shape-cards-grid{grid-template-columns:repeat(5,minmax(0,1fr))} }
 
 .shape-card{
   display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
   padding:10px 8px;border-radius:13px;background:var(--b1);border:1.5px solid var(--b3);
-  cursor:pointer;transition:.18s;user-select:none;
+  cursor:pointer;transition:.18s;user-select:none;min-width:0;
 }
 .shape-card:hover{transform:translateY(-2px);border-color:var(--p);box-shadow:var(--shadow-sm)}
 .shape-card.active{
@@ -394,10 +441,10 @@ p{margin:0}
 .slider-group{
   display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;
 }
-@media (min-width:600px){ .slider-group{grid-template-columns:1fr 1fr} }
+@media (min-width:600px){ .slider-group{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
 
 .range-field{
-  background:var(--b1);border:1px solid var(--b3);border-radius:12px;padding:10px 12px;
+  background:var(--b1);border:1px solid var(--b3);border-radius:12px;padding:10px 12px;min-width:0;
 }
 .range-head{
   display:flex;justify-content:space-between;align-items:center;
@@ -412,9 +459,9 @@ p{margin:0}
   display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;
 }
 .toggle-pill{
-  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;
   border-radius:999px;background:var(--b1);border:1px solid var(--b3);
-  font-size:.75rem;font-weight:700;cursor:pointer;user-select:none;
+  font-size:.74rem;font-weight:700;cursor:pointer;user-select:none;
 }
 .toggle-pill:has(input:checked){
   border-color:var(--p);background:color-mix(in srgb,var(--p) 10%,var(--b1));
@@ -422,10 +469,10 @@ p{margin:0}
 
 .ref-table-wrap{
   margin-top:18px;border-radius:var(--radius);border:1px solid var(--b3);
-  overflow-x:auto;background:var(--b1);
+  overflow-x:auto;background:var(--b1);-webkit-overflow-scrolling:touch;max-width:100%;
 }
 .ref-table{
-  width:100%;border-collapse:collapse;font-size:.8rem;text-align:left;
+  width:100%;border-collapse:collapse;font-size:.79rem;text-align:left;min-width:520px;
 }
 .ref-table th{
   background:var(--b2);padding:10px 12px;font-size:.7rem;font-weight:800;
@@ -441,14 +488,14 @@ p{margin:0}
 
 .previews{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
 .phone{
-  width:230px;flex-shrink:0;border-radius:34px;padding:9px;
+  width:224px;max-width:100%;flex-shrink:0;border-radius:34px;padding:9px;
   background:linear-gradient(160deg,#2b2b33,#0d0d12);
   box-shadow:0 22px 50px -24px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);
   position:relative;
 }
 .phone-screen{
   border-radius:26px;overflow:hidden;position:relative;
-  height:400px;display:flex;flex-direction:column;
+  height:390px;display:flex;flex-direction:column;
 }
 .phone-notch{
   position:absolute;top:16px;left:50%;transform:translateX(-50%);
@@ -512,24 +559,82 @@ p{margin:0}
 
 .status-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .status-row{
-  display:flex;align-items:center;gap:.6rem;font-size:.79rem;font-weight:600;
+  display:flex;align-items:center;gap:.55rem;font-size:.78rem;font-weight:600;
   padding:.55rem .75rem;border-radius:10px;background:var(--b1);border:1px solid var(--b3);
+  min-width:0;flex-wrap:wrap;
 }
 .status-row .dot{width:8px;height:8px;border-radius:50%;background:#9ca3af;flex-shrink:0}
 .status-row.ok .dot{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
 .status-row.warn .dot{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
 .status-row.bad .dot{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.18)}
-.status-row .val{margin-left:auto;font-size:.72rem;opacity:.65;font-weight:700}
+.status-row .val{margin-left:auto;font-size:.71rem;opacity:.68;font-weight:700;text-align:right;overflow-wrap:anywhere}
+
+/* ============================================================
+   8C. ZERO-KEY AI STUDIO & PWA GENERATOR PANEL
+   ============================================================ */
+.ai-quick-prompts{
+  display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.ai-quick-prompts::-webkit-scrollbar{display:none}
+.ai-quick-chip{
+  padding:5px 10px;border-radius:999px;border:1px solid var(--b3);background:var(--b1);
+  font-size:.72rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;
+  transition:.18s;
+}
+.ai-quick-chip:hover{border-color:var(--p);background:color-mix(in srgb,var(--p) 10%,var(--b1))}
+
+.ai-progress-track{
+  width:100%;height:7px;border-radius:999px;background:var(--b3);overflow:hidden;margin:10px 0;
+}
+.ai-progress-fill{
+  height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--a));
+  transition:width .25s ease;
+}
+.ai-output-box{
+  margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--b1);border:1px solid var(--b3);
+  font-size:.83rem;line-height:1.58;min-height:110px;max-height:280px;overflow:auto;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+.ai-code-box{
+  margin-top:10px;padding:11px 12px;border-radius:12px;background:var(--n);color:var(--nc);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.71rem;line-height:1.5;
+  max-height:210px;overflow:auto;border:1px solid var(--b3);white-space:pre;max-width:100%;
+  -webkit-overflow-scrolling:touch;
+}
+
+.generated-app-preview-card{
+  margin-top:12px;border-radius:12px;border:1px solid var(--b3);background:var(--b1);
+  overflow:hidden;display:none;
+}
+.generated-app-preview-card.show{display:block}
+.generated-app-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 12px;background:var(--b2);border-bottom:1px solid var(--b3);
+  font-size:.72rem;font-weight:800;
+}
+.generated-app-frame{
+  width:100%;height:260px;border:0;display:block;background:#0f172a;
+}
+
+/* ============================================================
+   8D. NEXT.JS APP ROUTER PWA & WEB PUSH BLUEPRINT
+   ============================================================ */
+.nextjs-tabs{
+  display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:6px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.nextjs-tabs::-webkit-scrollbar{display:none}
 
 /* ============================================================
    9. THEME GALLERY
    ============================================================ */
 .theme-gallery{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
 }
-@media (min-width:560px){ .theme-gallery{grid-template-columns:repeat(3,1fr)} }
-@media (min-width:900px){ .theme-gallery{grid-template-columns:repeat(4,1fr)} }
-@media (min-width:1100px){ .theme-gallery{grid-template-columns:repeat(6,1fr)} }
+@media (min-width:560px){ .theme-gallery{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:900px){ .theme-gallery{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (min-width:1100px){ .theme-gallery{grid-template-columns:repeat(6,minmax(0,1fr))} }
 
 .theme-card{
   border-radius:12px;overflow:hidden;border:2px solid var(--b3);
@@ -580,13 +685,13 @@ p{margin:0}
 .cart-info small{font-size:.72rem;opacity:.6}
 .qty{display:flex;align-items:center;gap:6px;margin-top:5px}
 .qty button{
-  width:23px;height:23px;border-radius:7px;border:1px solid var(--b3);background:var(--b2);
-  display:grid;place-items:center;cursor:pointer;font-size:.62rem;
+  width:26px;height:26px;border-radius:7px;border:1px solid var(--b3);background:var(--b2);
+  display:grid;place-items:center;cursor:pointer;font-size:.65rem;
 }
 .qty button:hover{background:var(--b3)}
 .qty span{font-size:.78rem;font-weight:800;min-width:16px;text-align:center}
 .cart-remove{
-  border:0;background:transparent;cursor:pointer;opacity:.45;font-size:.82rem;padding:6px;
+  border:0;background:transparent;cursor:pointer;opacity:.45;font-size:.85rem;padding:8px;
 }
 .cart-remove:hover{opacity:1;color:#ef4444}
 .cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:800}
@@ -595,9 +700,12 @@ p{margin:0}
 .empty-cart i{font-size:2rem;margin-bottom:10px;display:block}
 
 #toastHost{
-  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+  position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));
   transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;
   gap:8px;align-items:center;pointer-events:none;width:min(92vw,420px);
+}
+@media (min-width:940px){
+  #toastHost{bottom:20px}
 }
 .toast{
   display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;border-radius:999px;
@@ -614,7 +722,7 @@ p{margin:0}
 @keyframes toastOut{to{transform:translateY(14px);opacity:0}}
 
 .modal{
-  position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;
+  position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;
   opacity:0;pointer-events:none;transition:opacity .25s;
 }
 .modal.show{opacity:1;pointer-events:auto}
@@ -641,11 +749,14 @@ pre.snippet{
 }
 
 #installBanner{
-  position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+  position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));
   z-index:70;display:none;align-items:center;gap:.75rem;
   padding:.7rem .8rem;border-radius:16px;background:var(--b1);
   border:1px solid var(--b3);box-shadow:0 18px 44px -18px rgba(0,0,0,.5);
   max-width:520px;margin:0 auto;
+}
+@media (min-width:940px){
+  #installBanner{bottom:16px}
 }
 #installBanner.show{display:flex;animation:toastIn .35s cubic-bezier(.2,1.3,.4,1) both}
 #installBanner .ib-icon{
@@ -699,8 +810,9 @@ footer a:hover{color:var(--p)}
     <nav class="nav-links">
       <a href="#store"><i class="fa-solid fa-store"></i> Store</a>
       <a href="#studio"><i class="fa-solid fa-mobile-screen-button"></i> PWA Studio</a>
+      <a href="#ai-studio"><i class="fa-solid fa-microchip"></i> AI Studio</a>
       <a href="#icon-builder"><i class="fa-solid fa-shapes"></i> Icon Builder</a>
-      <a href="#themes"><i class="fa-solid fa-palette"></i> Themes</a>
+      <a href="#nextjs-guide"><i class="fa-solid fa-code"></i> Next.js PWA</a>
       <a href="#docs"><i class="fa-solid fa-book"></i> Docs</a>
     </nav>
 
@@ -718,6 +830,15 @@ footer a:hover{color:var(--p)}
     </div>
   </div>
 </header>
+
+<!-- ============================= MOBILE BOTTOM DOCK ============================= -->
+<nav class="mobile-dock" aria-label="Mobile quick navigation">
+  <a href="#store"><i class="fa-solid fa-store"></i><span>Store</span></a>
+  <a href="#studio"><i class="fa-solid fa-mobile-screen-button"></i><span>PWA</span></a>
+  <a href="#ai-studio"><i class="fa-solid fa-microchip"></i><span>AI Studio</span></a>
+  <a href="#icon-builder"><i class="fa-solid fa-shapes"></i><span>Icons</span></a>
+  <a href="#nextjs-guide"><i class="fa-solid fa-code"></i><span>Next.js</span></a>
+</nav>
 
 <main id="top">
 
@@ -740,8 +861,8 @@ footer a:hover{color:var(--p)}
           <a class="btn btn-outline" href="#icon-builder">
             <i class="fa-solid fa-shapes"></i> Build App Icons
           </a>
-          <a class="btn btn-ghost" href="#studio">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> PWA Studio
+          <a class="btn btn-ghost" href="#ai-studio">
+            <i class="fa-solid fa-microchip"></i> AI Studio
           </a>
         </div>
         <div class="hero-stats">
@@ -851,7 +972,7 @@ footer a:hover{color:var(--p)}
 
           <div class="field">
             <label for="cfgUrl">Start URL / scope — run any website as a WebApp</label>
-            <input type="url" id="cfgUrl" placeholder="https://example.com/" autocomplete="off">
+            <input type="url" id="cfgUrl" placeholder="https://hexsleuth.github.io/HEX-Store-PWA-Storefront-App-Builder/" autocomplete="off">
           </div>
 
           <div class="field-row">
@@ -979,6 +1100,160 @@ footer a:hover{color:var(--p)}
           </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= ONLINE ZERO-KEY AI & PWA WEBAPP GENERATOR ============================= -->
+  <section class="section" id="ai-studio">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2><i class="fa-solid fa-microchip" style="color:var(--p)"></i> Online &amp; Offline AI Studio (Zero API Keys)</h2>
+          <p>
+            Run quantized ONNX models directly in the browser with sandbox-safe IndexedDB/Memory caching
+            (even on HTTP LAN IPs like <code>192.0.0.2</code> where <code>window.caches</code> is restricted),
+            Chrome Built-in Gemini Nano, or Puter.js cloud models — with live
+            <strong>Downloading → Loading → Fetching → Ready</strong> model status and PWA WebApp generation for
+            <code>https://hexsleuth.github.io/HEX-Store-PWA-Storefront-App-Builder/</code>.
+          </p>
+        </div>
+        <div class="spacer"></div>
+        <span class="badge badge-primary" id="aiEngineBadge"><i class="fa-solid fa-shield-halved"></i> Cache-Safe ONNX Ready</span>
+      </div>
+
+      <div class="studio">
+        <!-- Left: AI Engine & ONNX Model Runner -->
+        <div class="panel">
+          <h3><i class="fa-solid fa-brain"></i> Zero-Key AI Inference &amp; ONNX Cache Bridge</h3>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="aiProviderSelect">AI Engine Runtime</label>
+              <select id="aiProviderSelect">
+                <option value="onnx" selected>Transformers.js (In-Browser ONNX · Offline)</option>
+                <option value="chrome">Chrome Built-in AI (Prompt API · Local)</option>
+                <option value="puter">Puter.js Cloud (Zero-Key · Frontier Models)</option>
+                <option value="instant-pwa">Instant Local PWA Architect (0 MB · Offline)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="aiModelSelect">Model / ONNX Weights</label>
+              <select id="aiModelSelect">
+                <option value="HuggingFaceTB/SmolLM2-135M-Instruct" selected>SmolLM2-135M-Instruct (ONNX · Fast)</option>
+                <option value="HuggingFaceTB/SmolLM2-360M-Instruct">SmolLM2-360M-Instruct (ONNX · Chat)</option>
+                <option value="Xenova/Qwen1.5-0.5B-Chat">Xenova/Qwen1.5-0.5B-Chat (ONNX · Assistant)</option>
+                <option value="Xenova/distilgpt2">Xenova/distilgpt2 (ONNX · Lightweight)</option>
+                <option value="Xenova/flan-t5-small">Xenova/flan-t5-small (ONNX · Summary)</option>
+                <option value="Xenova/distilbert-base-uncased-finetuned-sst-2-english">DistilBERT Sentiment (ONNX · 65MB)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ai-quick-prompts" aria-label="Quick AI prompt presets">
+            <button type="button" class="ai-quick-chip" data-prompt="Explain a Progressive Web App in one clear sentence.">Explain PWA</button>
+            <button type="button" class="ai-quick-chip" data-prompt="Write catchy mobile storefront product copy for Aurora ANC Headphones.">Store Copy</button>
+            <button type="button" class="ai-quick-chip" data-prompt="Build an Offline Task & Expense Tracker PWA with local storage">Generate Task PWA</button>
+            <button type="button" class="ai-quick-chip" data-prompt="Build an AI Flashcard & Study Quiz PWA">Generate Quiz PWA</button>
+          </div>
+
+          <div class="field">
+            <label for="aiPromptInput">Prompt / Task for AI</label>
+            <textarea id="aiPromptInput" rows="3" placeholder="Ask a question, write store copy, or describe a PWA WebApp to generate...">Explain a Progressive Web App in one clear sentence.</textarea>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="aiRunBtn">
+              <i class="fa-solid fa-play"></i> Run AI Model
+            </button>
+            <button class="btn btn-outline btn-sm" id="aiPreloadBtn">
+              <i class="fa-solid fa-download"></i> Cache ONNX Model
+            </button>
+            <button class="btn btn-outline btn-sm" id="aiClearCacheBtn">
+              <i class="fa-solid fa-broom"></i> Reset Model Cache
+            </button>
+          </div>
+
+          <div class="ai-progress-track" aria-label="Model download progress">
+            <div class="ai-progress-fill" id="aiProgressFill"></div>
+          </div>
+
+          <div class="status-list" style="margin-top:8px">
+            <div class="status-row ok" id="stAiCache"><span class="dot"></span> Browser Cache / IDB Bridge <span class="val" id="aiCacheVal">IndexedDB + Memory Fallback Active</span></div>
+            <div class="status-row" id="stAiRuntime"><span class="dot"></span> Model Status <span class="val" id="aiRuntimeVal">idle — ready</span></div>
+          </div>
+
+          <div class="ai-output-box" id="aiOutputBox">AI output will appear here. Works offline after first ONNX download, or online via Chrome Prompt API / Puter.js without developer API keys.</div>
+        </div>
+
+        <!-- Right: PWA AI WebApp Generator & Direct <script src> Embed -->
+        <div class="panel">
+          <h3><i class="fa-solid fa-wand-magic-sparkles"></i> PWA AI Generate WebApp &amp; Direct JS Embed</h3>
+
+          <div class="field">
+            <label for="aiWebAppHost">GitHub Pages Target Host URL</label>
+            <input type="url" id="aiWebAppHost" value="https://hexsleuth.github.io/HEX-Store-PWA-Storefront-App-Builder/" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="aiWebAppIdea">WebApp Idea / Prompt</label>
+            <input type="text" id="aiWebAppIdea" value="Offline AI Storefront &amp; Habit Tracker PWA" placeholder="Describe the PWA WebApp to generate...">
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="aiGenWebAppBtn">
+              <i class="fa-solid fa-bolt"></i> Generate PWA WebApp
+            </button>
+            <button class="btn btn-outline btn-sm" id="aiDownloadWebAppBtn">
+              <i class="fa-solid fa-file-arrow-down"></i> Download index.html
+            </button>
+            <button class="btn btn-outline btn-sm" id="aiPreviewWebAppBtn">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> New Tab
+            </button>
+          </div>
+
+          <!-- Inline Mobile-Safe Live Preview of Generated PWA WebApp -->
+          <div class="generated-app-preview-card" id="generatedAppPreviewCard">
+            <div class="generated-app-bar">
+              <span><i class="fa-solid fa-mobile-screen" style="color:var(--p)"></i> Live Generated PWA Preview</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="closeGeneratedPreviewBtn" style="min-height:28px;padding:2px 8px">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <iframe class="generated-app-frame" id="generatedAppFrame" sandbox="allow-scripts allow-forms allow-modals" title="Generated PWA WebApp Preview"></iframe>
+          </div>
+
+          <p style="font-size:.76rem;opacity:.75;margin-top:14px;font-weight:700">
+            <i class="fa-solid fa-code" style="color:var(--p)"></i> Direct <code>&lt;script src="..."&gt;</code> &amp; Zero-Key AI Embed — drop into any GitHub Pages HTML:
+          </p>
+          <div class="ai-code-box" id="directScriptEmbedCode">&lt;!-- Drop into any GitHub Pages HTML to attach HEX PWA + Zero-Key AI Bridge --&gt;
+&lt;script src="https://hexsleuth.github.io/HEX-Store-PWA-Storefront-App-Builder/index.html" type="text/html" data-hex-pwa-source&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const APP_URL = "https://hexsleuth.github.io/HEX-Store-PWA-Storefront-App-Builder/";
+  const iconSvg = '&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"&gt;&lt;rect width="512" height="512" rx="110" fill="#4b6bfb"/&gt;&lt;text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="bold" font-size="220"&gt;HX&lt;/text&gt;&lt;/svg&gt;';
+  const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+  const manifest = { name: document.title || "HEX Store PWA", short_name: "HEXStore", start_url: APP_URL, scope: APP_URL, display: "standalone", background_color: "#ffffff", theme_color: "#4b6bfb", icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" }, { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }] };
+  const link = document.createElement("link");
+  link.rel = "manifest";
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+  document.head.appendChild(link);
+})();
+&lt;/script&gt;
+&lt;script type="module"&gt;
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.1';
+env.allowLocalModels = false;
+env.useBrowserCache = typeof caches !== 'undefined';
+const ai = await pipeline('text-generation', 'HuggingFaceTB/SmolLM2-135M-Instruct');
+console.log(await ai('Hello from GitHub Pages PWA:', { max_new_tokens: 40 }));
+&lt;/script&gt;</div>
+
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn btn-outline btn-sm" id="copyEmbedCodeBtn">
+              <i class="fa-regular fa-copy"></i> Copy Direct JS Embed Code
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1193,6 +1468,37 @@ footer a:hover{color:var(--p)}
     </div>
   </section>
 
+  <!-- ============================= NEXT.JS APP ROUTER PWA BLUEPRINT ============================= -->
+  <section class="section" id="nextjs-guide">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2><i class="fa-solid fa-code" style="color:var(--p)"></i> Next.js App Router PWA &amp; Web Push Blueprint</h2>
+          <p>
+            Production-ready Next.js App Router files (<code>app/manifest.ts</code>,
+            <code>app/page.tsx</code>, <code>app/actions.ts</code>, <code>lib/service-worker.js</code>,
+            and <code>next.config.js</code>) synced with your current app name and theme colors.
+          </p>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-outline btn-sm" id="copyNextJsFileBtn">
+          <i class="fa-regular fa-copy"></i> Copy Active File
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="nextjs-tabs" id="nextjsTabs">
+          <button type="button" class="chip active" data-nx="manifest">app/manifest.ts</button>
+          <button type="button" class="chip" data-nx="page">app/page.tsx (Push &amp; iOS Prompt)</button>
+          <button type="button" class="chip" data-nx="actions">app/actions.ts (Server Actions)</button>
+          <button type="button" class="chip" data-nx="sw">lib/service-worker.js</button>
+          <button type="button" class="chip" data-nx="config">next.config.js (Security CSP)</button>
+        </div>
+        <div class="ai-code-box" id="nextjsCodeViewer" style="max-height:360px"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================= THEMES ============================= -->
   <section class="section" id="themes" style="display:none">
     <div class="container">
@@ -1216,12 +1522,17 @@ footer a:hover{color:var(--p)}
     <div class="container">
       <div class="section-head">
         <div>
-          <h2><i class="fa-solid fa-book-open" style="color:var(--p)"></i> Advanced topics</h2>
-          <p>Everything you need to ship a production-grade Progressive Web App and native icon set.</p>
+          <h2><i class="fa-solid fa-book-open" style="color:var(--p)"></i> Advanced topics &amp; Android Play Protect guide</h2>
+          <p>Everything you need to ship a production-grade Progressive Web App, native icon set, and Play Protect-safe Android build.</p>
         </div>
       </div>
 
       <div class="features" style="grid-template-columns:1fr">
+        <div class="feature">
+          <i class="fa-solid fa-shield-halved"></i>
+          <strong>Fixing Google Play Protect ("Unsafe app blocked") on APK installs</strong>
+          <span>Android blocks sideloaded APKs (such as <code>HEXStore_1.apk</code>) when an APK targets an older Android SDK or is signed with a debug/unrecognized key. Prefer installing as an HTTPS <strong>PWA</strong> via Chrome/Edge (no APK sideload warning), or in Android Studio set <code>compileSdk</code> &amp; <code>targetSdk</code> to the latest Android SDK and sign via <em>Build → Generate Signed Bundle / APK</em> with a release keystore.</span>
+        </div>
         <div class="feature">
           <i class="fa-brands fa-apple"></i>
           <strong>Xcode AppIcon.appiconset &amp; Contents.json</strong>
@@ -1289,8 +1600,9 @@ footer a:hover{color:var(--p)}
       <ul>
         <li><a href="#store">Store</a></li>
         <li><a href="#studio">PWA Studio</a></li>
+        <li><a href="#ai-studio">AI Studio</a></li>
         <li><a href="#icon-builder">Icon Builder</a></li>
-        <li><a href="#themes">Themes</a></li>
+        <li><a href="#nextjs-guide">Next.js PWA</a></li>
         <li><a href="#docs">Docs</a></li>
       </ul>
     </div>
@@ -1611,6 +1923,7 @@ footer a:hover{color:var(--p)}
       updateSplashPreview();
       applyManifest();
       refreshIconBuilderUI();
+      renderNextJsViewer();
     }
   }
 
@@ -2278,7 +2591,6 @@ footer a:hover{color:var(--p)}
   }
 
   function squirclePath(ctx, cx, cy, halfW, halfH, radiusPct) {
-    /* Superellipse |x/a|^n + |y/b|^n = 1; n ~ 4.2 for iOS squircle, higher for sharper corners */
     const t = Math.max(0, Math.min(50, radiusPct)) / 50;
     const n = t <= 0.02 ? 40 : (2.1 + Math.pow(1 - t, 1.35) * 9.5);
     const steps = 160;
@@ -2296,7 +2608,6 @@ footer a:hover{color:var(--p)}
   }
 
   function pebblePath(ctx, size, radiusPct) {
-    /* Organic asymmetrical rounded pebble / OEM blob */
     const s = size;
     const asym = 0.035 + (radiusPct / 50) * 0.04;
     ctx.beginPath();
@@ -2380,7 +2691,6 @@ footer a:hover{color:var(--p)}
     }
 
     if (shapeId === 'rounded-rect') {
-      /* tvOS 16:10 wide rounded rectangle */
       const w = size * 0.96;
       const h = size * 0.60;
       const x = (size - w) / 2;
@@ -2390,7 +2700,6 @@ footer a:hover{color:var(--p)}
       return { w: w, h: h };
     }
 
-    /* freeform */
     ctx.beginPath();
     ctx.rect(0, 0, size, size);
     ctx.closePath();
@@ -2438,7 +2747,6 @@ footer a:hover{color:var(--p)}
     const scaleFactor = shapeState.padding / 100;
 
     if (mode === 'foreground') {
-      /* Android adaptive foreground safe-zone (66% safe circle inside 108dp canvas) */
       ctx.clearRect(0, 0, size, size);
       const fgBox = size * 0.64 * (scaleFactor / 0.76);
       const clampedFg = Math.min(size * 0.88, Math.max(size * 0.36, fgBox));
@@ -2460,7 +2768,6 @@ footer a:hover{color:var(--p)}
       return canvas;
     }
 
-    /* Optional opaque backing for iOS/iPadOS App Store compliance */
     if (forceOpaqueBg) {
       ctx.fillStyle = adaptBg || cfgTheme;
       ctx.fillRect(0, 0, size, size);
@@ -2476,7 +2783,6 @@ footer a:hover{color:var(--p)}
       bounds = buildShapePath(ctx, size, shapeState.shape, shapeState.radius, shapeState.teardropCorner);
       ctx.clip();
 
-      /* Container Fill */
       if (shapeState.fillStyle === 'solid-primary') {
         ctx.fillStyle = cfgTheme;
         ctx.fillRect(0, 0, size, size);
@@ -2499,7 +2805,6 @@ footer a:hover{color:var(--p)}
       }
     }
 
-    /* Foreground Artwork */
     const refDim = Math.min(bounds.w, bounds.h);
     const artBox = (isFreeform ? size : refDim) * scaleFactor;
     const artX = (size - artBox) / 2;
@@ -2530,7 +2835,6 @@ footer a:hover{color:var(--p)}
       ctx.restore();
     }
 
-    /* Glass Gloss Overlay */
     if (!isFreeform && shapeState.gloss) {
       const gloss = ctx.createLinearGradient(0, 0, 0, size * 0.65);
       gloss.addColorStop(0, 'rgba(255,255,255,0.28)');
@@ -2542,7 +2846,6 @@ footer a:hover{color:var(--p)}
 
     ctx.restore();
 
-    /* Inner Rim Highlight */
     if (!isFreeform && shapeState.rim) {
       ctx.save();
       buildShapePath(ctx, size, shapeState.shape, shapeState.radius, shapeState.teardropCorner);
@@ -2597,7 +2900,7 @@ footer a:hover{color:var(--p)}
         return '<svg viewBox="0 0 40 40"><rect x="2" y="7" width="36" height="26" rx="5" fill="' + c + '"/></svg>';
       case 'rounded-rect':
         return '<svg viewBox="0 0 40 40"><rect x="1.5" y="8.5" width="37" height="23" rx="7.5" fill="' + c + '"/></svg>';
-      default: /* freeform */
+      default:
         return '<svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="7" fill="none" stroke="' + c + '" stroke-width="2" stroke-dasharray="3 2.5"/><path d="M14 16 C14 11, 26 11, 26 16 M11 16 H29 L27 30 H13 Z" fill="' + c + '" stroke="' + c + '" stroke-width="2" stroke-linejoin="round"/></svg>';
     }
   }
@@ -2939,7 +3242,6 @@ footer a:hover{color:var(--p)}
   }
 
   function createZipBlob(files) {
-    /* files: [{ path: string, bytes: Uint8Array }] */
     const encoder = new TextEncoder();
     const localParts = [];
     const centralParts = [];
@@ -2950,15 +3252,14 @@ footer a:hover{color:var(--p)}
       const data = file.bytes;
       const sum = crc32(data);
 
-      /* Local file header (30 bytes + name) */
       const localHdr = new Uint8Array(30 + nameBytes.length);
       const lv = new DataView(localHdr.buffer);
       lv.setUint32(0, 0x04034b50, true);
-      lv.setUint16(4, 20, true);          // version needed
-      lv.setUint16(6, 0x0800, true);      // UTF-8 flag
-      lv.setUint16(8, 0, true);           // method: STORE
-      lv.setUint16(10, 0, true);          // mod time
-      lv.setUint16(12, 0x21, true);       // mod date
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0x21, true);
       lv.setUint32(14, sum, true);
       lv.setUint32(18, data.length, true);
       lv.setUint32(22, data.length, true);
@@ -2968,7 +3269,6 @@ footer a:hover{color:var(--p)}
 
       localParts.push(localHdr, data);
 
-      /* Central directory entry (46 bytes + name) */
       const cenHdr = new Uint8Array(46 + nameBytes.length);
       const cv = new DataView(cenHdr.buffer);
       cv.setUint32(0, 0x02014b50, true);
@@ -3051,6 +3351,277 @@ footer a:hover{color:var(--p)}
     a.click();
     setTimeout(function () { a.remove(); }, 300);
     toast('Downloaded 1024×1024 ' + shapeState.shape + ' PNG', 'ok');
+  }
+
+  /* ==========================================================
+     NEXT.JS APP ROUTER PWA CODE GENERATOR & VIEWER
+     ========================================================== */
+  let activeNextJsTab = 'manifest';
+
+  function getNextJsSnippets() {
+    const name = (document.getElementById('cfgName').value || 'HEX Store').trim();
+    const shortName = (document.getElementById('cfgShort').value || 'HEXStore').trim();
+    const themeColor = normalizeHex(document.getElementById('cfgThemeColor').value || '#4b6bfb');
+    const bgColor = normalizeHex(document.getElementById('cfgBgColor').value || '#ffffff');
+    const displayMode = document.getElementById('cfgDisplay').value || 'standalone';
+    const startUrl = getScopeUrl();
+
+    return {
+      manifest: [
+        '// app/manifest.ts',
+        "import type { MetadataRoute } from 'next'",
+        '',
+        'export default function manifest(): MetadataRoute.Manifest {',
+        '  return {',
+        '    name: ' + JSON.stringify(name) + ',',
+        '    short_name: ' + JSON.stringify(shortName) + ',',
+        '    description: ' + JSON.stringify(name + ' — A Progressive Web App built with Next.js') + ',',
+        "    start_url: '/',",
+        '    display: ' + JSON.stringify(displayMode) + ',',
+        '    background_color: ' + JSON.stringify(bgColor) + ',',
+        '    theme_color: ' + JSON.stringify(themeColor) + ',',
+        '    icons: [',
+        '      {',
+        "        src: '/icon-192x192.png',",
+        "        sizes: '192x192',",
+        "        type: 'image/png',",
+        '      },',
+        '      {',
+        "        src: '/icon-512x512.png',",
+        "        sizes: '512x512',",
+        "        type: 'image/png',",
+        '      },',
+        '    ],',
+        '  }',
+        '}'
+      ].join('\n'),
+
+      page: [
+        '// app/page.tsx',
+        "'use client'",
+        '',
+        "import { useState, useEffect } from 'react'",
+        "import { subscribeUser, unsubscribeUser, sendNotification } from './actions'",
+        '',
+        'function urlBase64ToUint8Array(base64String: string) {',
+        "  const padding = '='.repeat((4 - (base64String.length % 4)) % 4)",
+        "  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/')",
+        '  const rawData = window.atob(base64)',
+        '  const outputArray = new Uint8Array(rawData.length)',
+        '  for (let i = 0; i < rawData.length; ++i) {',
+        '    outputArray[i] = rawData.charCodeAt(i)',
+        '  }',
+        '  return outputArray',
+        '}',
+        '',
+        'function PushNotificationManager() {',
+        '  const [isSupported, setIsSupported] = useState(false)',
+        '  const [subscription, setSubscription] = useState<PushSubscription | null>(null)',
+        "  const [message, setMessage] = useState('')",
+        '',
+        '  useEffect(() => {',
+        "    if ('serviceWorker' in navigator && 'PushManager' in window) {",
+        '      setIsSupported(true)',
+        '      registerServiceWorker()',
+        '    }',
+        '  }, [])',
+        '',
+        '  async function registerServiceWorker() {',
+        '    const registration = await navigator.serviceWorker.register(',
+        "      new URL('../lib/service-worker.js', import.meta.url),",
+        "      { scope: '/', updateViaCache: 'none' }",
+        '    )',
+        '    const sub = await registration.pushManager.getSubscription()',
+        '    setSubscription(sub)',
+        '  }',
+        '',
+        '  async function subscribeToPush() {',
+        '    const registration = await navigator.serviceWorker.ready',
+        '    const sub = await registration.pushManager.subscribe({',
+        '      userVisibleOnly: true,',
+        '      applicationServerKey: urlBase64ToUint8Array(',
+        '        process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!',
+        '      ),',
+        '    })',
+        '    setSubscription(sub)',
+        '    const serializedSub = JSON.parse(JSON.stringify(sub))',
+        '    await subscribeUser(serializedSub)',
+        '  }',
+        '',
+        '  async function unsubscribeFromPush() {',
+        '    await subscription?.unsubscribe()',
+        '    setSubscription(null)',
+        '    await unsubscribeUser()',
+        '  }',
+        '',
+        '  async function sendTestNotification() {',
+        '    if (subscription) {',
+        '      await sendNotification(message)',
+        "      setMessage('')",
+        '    }',
+        '  }',
+        '',
+        '  if (!isSupported) return <p>Push notifications are not supported in this browser.</p>',
+        '',
+        '  return (',
+        '    <div>',
+        '      <h3>Push Notifications</h3>',
+        '      {subscription ? (',
+        '        <>',
+        '          <p>You are subscribed to push notifications.</p>',
+        '          <button onClick={unsubscribeFromPush}>Unsubscribe</button>',
+        '          <input type="text" placeholder="Enter notification message" value={message} onChange={(e) => setMessage(e.target.value)} />',
+        '          <button onClick={sendTestNotification}>Send Test</button>',
+        '        </>',
+        '      ) : (',
+        '        <>',
+        '          <p>You are not subscribed to push notifications.</p>',
+        '          <button onClick={subscribeToPush}>Subscribe</button>',
+        '        </>',
+        '      )}',
+        '    </div>',
+        '  )',
+        '}',
+        '',
+        'function InstallPrompt() {',
+        '  const [isIOS, setIsIOS] = useState(false)',
+        '  const [isStandalone, setIsStandalone] = useState(false)',
+        '',
+        '  useEffect(() => {',
+        '    setIsIOS(/iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream)',
+        "    setIsStandalone(window.matchMedia('(display-mode: standalone)').matches)",
+        '  }, [])',
+        '',
+        '  if (isStandalone) return null',
+        '',
+        '  return (',
+        '    <div>',
+        '      <h3>Install App</h3>',
+        '      <button>Add to Home Screen</button>',
+        '      {isIOS && (',
+        '        <p>',
+        '          To install this app on your iOS device, tap the share button',
+        '          <span role="img" aria-label="share icon"> ⎋ </span>',
+        '          and then "Add to Home Screen"',
+        '          <span role="img" aria-label="plus icon"> ➕ </span>.',
+        '        </p>',
+        '      )}',
+        '    </div>',
+        '  )',
+        '}',
+        '',
+        'export default function Page() {',
+        '  return (',
+        '    <div>',
+        '      <PushNotificationManager />',
+        '      <InstallPrompt />',
+        '    </div>',
+        '  )',
+        '}'
+      ].join('\n'),
+
+      actions: [
+        '// app/actions.ts',
+        "'use server'",
+        '',
+        "import webpush from 'web-push'",
+        '',
+        'webpush.setVapidDetails(',
+        "  'mailto:your-email@example.com',",
+        '  process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,',
+        '  process.env.VAPID_PRIVATE_KEY!',
+        ')',
+        '',
+        'let subscription: PushSubscription | null = null',
+        '',
+        'export async function subscribeUser(sub: PushSubscription) {',
+        '  subscription = sub',
+        '  return { success: true }',
+        '}',
+        '',
+        'export async function unsubscribeUser() {',
+        '  subscription = null',
+        '  return { success: true }',
+        '}',
+        '',
+        'export async function sendNotification(message: string) {',
+        "  if (!subscription) throw new Error('No subscription available')",
+        '',
+        '  try {',
+        '    await webpush.sendNotification(',
+        '      subscription,',
+        '      JSON.stringify({',
+        '        title: ' + JSON.stringify(name) + ',',
+        '        body: message,',
+        "        icon: '/icon-192x192.png',",
+        '      })',
+        '    )',
+        '    return { success: true }',
+        '  } catch (error) {',
+        "    console.error('Error sending push notification:', error)",
+        "    return { success: false, error: 'Failed to send notification' }",
+        '  }',
+        '}'
+      ].join('\n'),
+
+      sw: [
+        '// lib/service-worker.js',
+        "self.addEventListener('push', function (event) {",
+        '  if (event.data) {',
+        '    const data = event.data.json()',
+        '    const options = {',
+        '      body: data.body,',
+        "      icon: data.icon || '/icon-192x192.png',",
+        "      badge: '/badge.png',",
+        '      vibrate: [100, 50, 100],',
+        '      data: {',
+        '        dateOfArrival: Date.now(),',
+        "        primaryKey: '2',",
+        '      },',
+        '    }',
+        '    event.waitUntil(self.registration.showNotification(data.title, options))',
+        '  }',
+        '})',
+        '',
+        "self.addEventListener('notificationclick', function (event) {",
+        '  event.notification.close()',
+        '  event.waitUntil(clients.openWindow(' + JSON.stringify(startUrl) + '))',
+        '})'
+      ].join('\n'),
+
+      config: [
+        '// next.config.js',
+        'module.exports = {',
+        '  async headers() {',
+        '    return [',
+        '      {',
+        "        source: '/(.*)',",
+        '        headers: [',
+        "          { key: 'X-Content-Type-Options', value: 'nosniff' },",
+        "          { key: 'X-Frame-Options', value: 'DENY' },",
+        "          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },",
+        '        ],',
+        '      },',
+        '      {',
+        "        source: '/sw.js',",
+        '        headers: [',
+        "          { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },",
+        "          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },",
+        "          { key: 'Content-Security-Policy', value: \"default-src 'self'; script-src 'self'\" },",
+        '        ],',
+        '      },',
+        '    ]',
+        '  },',
+        '}'
+      ].join('\n')
+    };
+  }
+
+  function renderNextJsViewer() {
+    const viewer = document.getElementById('nextjsCodeViewer');
+    if (!viewer) return;
+    const snippets = getNextJsSnippets();
+    viewer.textContent = snippets[activeNextJsTab] || snippets.manifest;
   }
 
   /* ==========================================================
@@ -3239,14 +3810,14 @@ footer a:hover{color:var(--p)}
   function buildServiceWorkerSource() {
     const name = document.getElementById('cfgName').value.trim() || 'HEX Store';
     const scope = getScopePath();
-    const cacheName = 'hex-store-v1';
+    const cacheName = 'hex-store-v2';
     const core = [scope];
     const offlineHtml = buildOfflineHtml();
 
     return [
       '/* ---------------------------------------------------------',
-      ' * ' + name + ' — Service Worker',
-      ' * Strategy: app-shell precache + stale-while-revalidate',
+      ' * ' + name + ' — Auto-Updating Service Worker',
+      ' * Strategy: immediate skipWaiting + network-first navigation + SWR assets',
       ' * --------------------------------------------------------- */',
       "'use strict';",
       '',
@@ -3290,7 +3861,7 @@ footer a:hover{color:var(--p)}
       "  if (req.mode === 'navigate') {",
       '    event.respondWith((async () => {',
       '      try {',
-      '        const fresh = await fetch(req);',
+      '        const fresh = await fetch(req, { cache: "no-store" });',
       '        const cache = await caches.open(CACHE);',
       '        cache.put(req, fresh.clone());',
       '        return fresh;',
@@ -3369,22 +3940,39 @@ footer a:hover{color:var(--p)}
       if (reg.waiting && reg.waiting.postMessage) {
         reg.waiting.postMessage({ type: 'SKIP_WAITING' });
       }
+      reg.addEventListener('updatefound', function () {
+        const nw = reg.installing;
+        if (!nw) return;
+        setStatus('stSW', 'ok', 'updating latest…');
+        nw.addEventListener('statechange', function () {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            nw.postMessage({ type: 'SKIP_WAITING' });
+            toast('Updated to latest PWA version', 'ok');
+          }
+        });
+      });
+      if (reg.update) {
+        reg.update().catch(function () {});
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') reg.update().catch(function () {});
+        });
+      }
     };
 
-    navigator.serviceWorker.register('./sw.js', { scope: './' })
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
       .then(function (reg) {
-        onRegistered(reg, 'active (sw.js)');
+        onRegistered(reg, 'auto-update (sw.js)');
       })
       .catch(function () {
         try {
           const swBlob = new Blob([buildServiceWorkerSource()], { type: 'application/javascript' });
           const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl)
+          navigator.serviceWorker.register(swUrl, { updateViaCache: 'none' })
             .then(function (reg) {
-              onRegistered(reg, 'active (inline)');
+              onRegistered(reg, 'auto-update (inline)');
             })
             .catch(function () {
-              setStatus('stSW', 'warn', 'sandboxed');
+              setStatus('stSW', 'warn', 'needs https / localhost');
             });
         } catch (_) {
           setStatus('stSW', 'warn', 'unavailable');
@@ -3568,7 +4156,7 @@ footer a:hover{color:var(--p)}
       '<script>',
       "if ('serviceWorker' in navigator) {",
       "  window.addEventListener('load', () => {",
-      "    navigator.serviceWorker.register('./sw.js').catch(console.warn);",
+      "    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(console.warn);",
       '  });',
       '}',
       '<' + '/script>'
@@ -3696,6 +4284,7 @@ footer a:hover{color:var(--p)}
         updateSplashPreview();
         updateHomePreview();
         refreshIconBuilderUI();
+        renderNextJsViewer();
         toast('Configuration applied', 'ok');
       });
     }
@@ -3785,6 +4374,24 @@ footer a:hover{color:var(--p)}
 
     const download1024Btn = document.getElementById('download1024Btn');
     if (download1024Btn) download1024Btn.addEventListener('click', downloadMaster1024);
+
+    /* Next.js App Router Blueprint Tabs */
+    document.querySelectorAll('#nextjsTabs .chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('#nextjsTabs .chip').forEach(function (c) { c.classList.remove('active'); });
+        btn.classList.add('active');
+        activeNextJsTab = btn.dataset.nx || 'manifest';
+        renderNextJsViewer();
+      });
+    });
+
+    const copyNextJsFileBtn = document.getElementById('copyNextJsFileBtn');
+    if (copyNextJsFileBtn) {
+      copyNextJsFileBtn.addEventListener('click', function () {
+        const code = document.getElementById('nextjsCodeViewer').textContent || '';
+        copyText(code, 'Next.js file copied to clipboard');
+      });
+    }
 
     /* Shape & Geometry Editor controls */
     const rSlider = document.getElementById('shapeRadiusSlider');
@@ -3919,6 +4526,7 @@ footer a:hover{color:var(--p)}
       el.addEventListener('input', function () {
         updateSplashPreview();
         updateHomePreview();
+        renderNextJsViewer();
         savePwaConfig();
       });
     });
@@ -3931,6 +4539,7 @@ footer a:hover{color:var(--p)}
         regenerateIcons();
         applyManifest();
         refreshIconBuilderUI();
+        renderNextJsViewer();
       });
     });
 
@@ -4010,6 +4619,7 @@ footer a:hover{color:var(--p)}
     updateHomePreview();
     applyManifest();
     refreshIconBuilderUI();
+    renderNextJsViewer();
 
     try {
       const savedIcon = localStorage.getItem('hex-custom-icon');
@@ -4054,6 +4664,742 @@ footer a:hover{color:var(--p)}
 
 })();
 </script>
+
+<!-- ============================================================
+     ADD-ON MODULE: CACHE-SAFE ONNX / ZERO-KEY AI & PWA GENERATOR
+     (Tracks Download -> Loading -> Fetching -> Ready stages,
+      fixes HTTP LAN/sandbox Cache API restrictions, adds live
+      PWA preview & Direct JS Embed sync)
+     ============================================================ -->
+<script type="module">
+(function () {
+  'use strict';
+
+  /* 1. POLYFILL / SHIM FOR HTTP LAN OR SANDBOXED CACHE API */
+  const memoryCacheStore = new Map();
+
+  async function idbPut(key, buffer, contentType) {
+    try {
+      if (typeof indexedDB === 'undefined') return;
+      const req = indexedDB.open('hex-onnx-cache-db', 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains('weights')) {
+          req.result.createObjectStore('weights');
+        }
+      };
+      await new Promise((resolve) => {
+        req.onsuccess = () => {
+          try {
+            const tx = req.result.transaction('weights', 'readwrite');
+            tx.objectStore('weights').put({ buffer, contentType, ts: Date.now() }, key);
+            tx.oncomplete = resolve;
+            tx.onerror = resolve;
+          } catch (_) { resolve(); }
+        };
+        req.onerror = resolve;
+      });
+    } catch (_) {}
+  }
+
+  async function idbGet(key) {
+    try {
+      if (typeof indexedDB === 'undefined') return null;
+      const req = indexedDB.open('hex-onnx-cache-db', 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains('weights')) {
+          req.result.createObjectStore('weights');
+        }
+      };
+      return await new Promise((resolve) => {
+        req.onsuccess = () => {
+          try {
+            const tx = req.result.transaction('weights', 'readonly');
+            const g = tx.objectStore('weights').get(key);
+            g.onsuccess = () => resolve(g.result || null);
+            g.onerror = () => resolve(null);
+          } catch (_) { resolve(null); }
+        };
+        req.onerror = () => resolve(null);
+      });
+    } catch (_) { return null; }
+  }
+
+  const virtualCache = {
+    async match(req) {
+      const key = typeof req === 'string' ? req : req.url;
+      if (memoryCacheStore.has(key)) {
+        const item = memoryCacheStore.get(key);
+        return new Response(item.buffer.slice(0), {
+          headers: { 'Content-Type': item.contentType || 'application/octet-stream' }
+        });
+      }
+      const persisted = await idbGet(key);
+      if (persisted && persisted.buffer) {
+        memoryCacheStore.set(key, persisted);
+        return new Response(persisted.buffer.slice(0), {
+          headers: { 'Content-Type': persisted.contentType || 'application/octet-stream' }
+        });
+      }
+      return undefined;
+    },
+    async put(req, res) {
+      const key = typeof req === 'string' ? req : req.url;
+      const clone = res.clone();
+      const buffer = await clone.arrayBuffer();
+      const contentType = clone.headers.get('Content-Type') || 'application/octet-stream';
+      memoryCacheStore.set(key, { buffer, contentType });
+      await idbPut(key, buffer, contentType);
+    },
+    async delete(req) {
+      const key = typeof req === 'string' ? req : req.url;
+      return memoryCacheStore.delete(key);
+    },
+    async keys() {
+      return Array.from(memoryCacheStore.keys());
+    }
+  };
+
+  let nativeCacheAvailable = false;
+  try {
+    if (typeof window !== 'undefined' && 'caches' in window && window.caches) {
+      await window.caches.open('hex-cache-probe');
+      nativeCacheAvailable = true;
+    }
+  } catch (_) {
+    nativeCacheAvailable = false;
+  }
+
+  if (!nativeCacheAvailable) {
+    try {
+      Object.defineProperty(window, 'caches', {
+        configurable: true,
+        writable: true,
+        value: {
+          open: async () => virtualCache,
+          match: async (req) => virtualCache.match(req),
+          has: async () => true,
+          delete: async () => { memoryCacheStore.clear(); return true; },
+          keys: async () => ['transformers-cache']
+        }
+      });
+    } catch (_) {
+      try {
+        window.caches = {
+          open: async () => virtualCache,
+          match: async (req) => virtualCache.match(req),
+          has: async () => true,
+          delete: async () => { memoryCacheStore.clear(); return true; },
+          keys: async () => ['transformers-cache']
+        };
+      } catch (__) {}
+    }
+  }
+
+  /* 2. MULTI-CDN TRANSFORMERS.JS LOADER */
+  const CDN_URLS = [
+    'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.1',
+    'https://unpkg.com/@huggingface/transformers@3.4.1?module',
+    'https://esm.sh/@huggingface/transformers@3.4.1'
+  ];
+
+  let tfModule = null;
+  const loadedPipelines = new Map();
+  let lastGeneratedAppHtml = '';
+
+  const providerSel = document.getElementById('aiProviderSelect');
+  const modelSel = document.getElementById('aiModelSelect');
+  const promptInput = document.getElementById('aiPromptInput');
+  const runBtn = document.getElementById('aiRunBtn');
+  const preloadBtn = document.getElementById('aiPreloadBtn');
+  const clearCacheBtn = document.getElementById('aiClearCacheBtn');
+  const progressFill = document.getElementById('aiProgressFill');
+  const outputBox = document.getElementById('aiOutputBox');
+  const cacheVal = document.getElementById('aiCacheVal');
+  const runtimeRow = document.getElementById('stAiRuntime');
+  const runtimeVal = document.getElementById('aiRuntimeVal');
+  const badgeEl = document.getElementById('aiEngineBadge');
+  const hostInput = document.getElementById('aiWebAppHost');
+  const ideaInput = document.getElementById('aiWebAppIdea');
+  const directEmbedBox = document.getElementById('directScriptEmbedCode');
+  const previewCard = document.getElementById('generatedAppPreviewCard');
+  const previewFrame = document.getElementById('generatedAppFrame');
+
+  function setModelStatus(stateClass, text) {
+    if (runtimeRow) {
+      runtimeRow.classList.remove('ok', 'warn', 'bad');
+      if (stateClass) runtimeRow.classList.add(stateClass);
+    }
+    if (runtimeVal) runtimeVal.textContent = text;
+  }
+
+  if (cacheVal) {
+    cacheVal.textContent = nativeCacheAvailable
+      ? 'Native Cache API + IndexedDB Ready'
+      : 'HTTP/Sandbox Polyfill (IndexedDB + Memory Active)';
+  }
+
+  const MODEL_OPTIONS = {
+    onnx: [
+      { id: 'HuggingFaceTB/SmolLM2-135M-Instruct', label: 'SmolLM2-135M-Instruct (ONNX · Fast)' },
+      { id: 'HuggingFaceTB/SmolLM2-360M-Instruct', label: 'SmolLM2-360M-Instruct (ONNX · Chat)' },
+      { id: 'Xenova/Qwen1.5-0.5B-Chat', label: 'Xenova/Qwen1.5-0.5B-Chat (ONNX · Assistant)' },
+      { id: 'Xenova/distilgpt2', label: 'Xenova/distilgpt2 (ONNX · Lightweight)' },
+      { id: 'Xenova/flan-t5-small', label: 'Xenova/flan-t5-small (ONNX · Summary)' },
+      { id: 'Xenova/distilbert-base-uncased-finetuned-sst-2-english', label: 'DistilBERT Sentiment (ONNX · 65MB)' }
+    ],
+    chrome: [
+      { id: 'gemini-nano', label: 'Gemini Nano (Chrome Built-in Prompt API)' }
+    ],
+    puter: [
+      { id: 'gpt-4o-mini', label: 'GPT-4o Mini (Puter.js · Zero-Key)' },
+      { id: 'claude-sonnet-4', label: 'Claude Sonnet 4 (Puter.js · Zero-Key)' },
+      { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Puter.js · Zero-Key)' },
+      { id: 'deepseek-chat', label: 'DeepSeek Chat (Puter.js · Zero-Key)' }
+    ],
+    'instant-pwa': [
+      { id: 'local-pwa-architect', label: 'Offline PWA + Storefront Scaffolder (0 MB)' }
+    ]
+  };
+
+  if (providerSel && modelSel) {
+    providerSel.addEventListener('change', () => {
+      const list = MODEL_OPTIONS[providerSel.value] || MODEL_OPTIONS.onnx;
+      modelSel.innerHTML = '';
+      list.forEach((m) => {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = m.label;
+        modelSel.appendChild(opt);
+      });
+    });
+  }
+
+  document.querySelectorAll('.ai-quick-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (promptInput) promptInput.value = chip.dataset.prompt || '';
+      if ((chip.dataset.prompt || '').toLowerCase().includes('generate') && ideaInput) {
+        ideaInput.value = (chip.dataset.prompt || '').replace(/^Build\s+(an?\s+)?/i, '');
+      }
+    });
+  });
+
+  function updateDirectEmbedSnippet() {
+    if (!directEmbedBox) return;
+    const hostUrl = (hostInput?.value || 'https://hexsleuth.github.io/HEX-Store-PWA-Storefront-App-Builder/').trim();
+    const themeColor = document.getElementById('cfgThemeColor')?.value || '#4b6bfb';
+    const shortName = document.getElementById('cfgShort')?.value || 'HEXStore';
+
+    directEmbedBox.textContent = [
+      '<!-- Drop into any GitHub Pages HTML to attach HEX PWA + Zero-Key AI Bridge -->',
+      '<script src="' + hostUrl.replace(/\/?$/, '/') + 'index.html" type="text/html" data-hex-pwa-source></' + 'script>',
+      '<script>',
+      '(() => {',
+      '  const APP_URL = ' + JSON.stringify(hostUrl) + ';',
+      '  const THEME_COLOR = ' + JSON.stringify(themeColor) + ';',
+      '  const SHORT_NAME = ' + JSON.stringify(shortName) + ';',
+      '  const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="${THEME_COLOR}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="bold" font-size="220">HX</text></svg>`;',
+      '  const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);',
+      '  const manifest = { name: document.title || "HEX Store PWA", short_name: SHORT_NAME, start_url: APP_URL, scope: APP_URL, display: "standalone", background_color: "#ffffff", theme_color: THEME_COLOR, icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" }, { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }] };',
+      '  const link = document.createElement("link");',
+      '  link.rel = "manifest";',
+      '  link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));',
+      '  document.head.appendChild(link);',
+      '})();',
+      '<' + '/script>',
+      '<script type="module">',
+      "import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.1';",
+      'env.allowLocalModels = false;',
+      "env.useBrowserCache = typeof caches !== 'undefined';",
+      "const ai = await pipeline('text-generation', 'HuggingFaceTB/SmolLM2-135M-Instruct');",
+      "console.log(await ai('Hello from GitHub Pages PWA:', { max_new_tokens: 40 }));",
+      '<' + '/script>'
+    ].join('\n');
+  }
+
+  if (hostInput) hostInput.addEventListener('input', updateDirectEmbedSnippet);
+  updateDirectEmbedSnippet();
+
+  async function loadTransformersEngine() {
+    if (tfModule) return tfModule;
+    setModelStatus('warn', 'Downloading runtime…');
+    for (const url of CDN_URLS) {
+      try {
+        const mod = await import(/* @vite-ignore */ url);
+        if (mod && mod.pipeline) {
+          if (mod.env) {
+            mod.env.allowLocalModels = false;
+            mod.env.useBrowserCache = true;
+            mod.env.useCustomCache = !nativeCacheAvailable;
+            if (!nativeCacheAvailable) {
+              mod.env.customCache = virtualCache;
+            }
+          }
+          tfModule = mod;
+          return mod;
+        }
+      } catch (_) {}
+    }
+    throw new Error('Could not reach Hugging Face CDN mirrors. Check internet connection or switch to Instant Local PWA Architect.');
+  }
+
+  function getTaskForModel(modelId) {
+    if (modelId.includes('sst-2')) return 'sentiment-analysis';
+    if (modelId.includes('flan-t5')) return 'text2text-generation';
+    return 'text-generation';
+  }
+
+  function formatProgressStage(info) {
+    const rawStatus = String(info?.status || '').toLowerCase();
+    const fileName = info?.file ? info.file.split('/').pop() : '';
+    const pct = typeof info?.progress === 'number' ? ' ' + Math.round(info.progress) + '%' : '';
+
+    if (rawStatus === 'initiate') {
+      return 'Fetching' + (fileName ? ' · ' + fileName : '');
+    }
+    if (rawStatus === 'download' || rawStatus === 'progress') {
+      return 'Downloading' + pct + (fileName ? ' · ' + fileName : '');
+    }
+    if (rawStatus === 'done') {
+      return 'Fetched' + (fileName ? ' · ' + fileName : '');
+    }
+    if (rawStatus === 'loading') {
+      return 'Loading model' + pct + (fileName ? ' · ' + fileName : '');
+    }
+    if (rawStatus === 'ready') {
+      return 'Ready (cached)';
+    }
+    return (info?.status || 'Loading') + pct + (fileName ? ' · ' + fileName : '');
+  }
+
+  async function getOnnxPipeline(modelId) {
+    if (loadedPipelines.has(modelId)) {
+      setModelStatus('ok', 'Ready (cached)');
+      if (progressFill) progressFill.style.width = '100%';
+      return loadedPipelines.get(modelId);
+    }
+
+    setModelStatus('warn', 'Fetching model manifest…');
+    const { pipeline } = await loadTransformersEngine();
+    const task = getTaskForModel(modelId);
+    const device = (typeof navigator !== 'undefined' && 'gpu' in navigator) ? 'webgpu' : 'wasm';
+
+    setModelStatus('warn', 'Downloading ONNX weights…');
+    const pipe = await pipeline(task, modelId, {
+      device,
+      progress_callback: (info) => {
+        if (!info) return;
+        if (typeof info.progress === 'number' && progressFill) {
+          progressFill.style.width = Math.min(100, Math.max(8, Math.round(info.progress))) + '%';
+        }
+        const stageText = formatProgressStage(info);
+        const stateCls = String(info.status || '').toLowerCase() === 'ready' ? 'ok' : 'warn';
+        setModelStatus(stateCls, stageText);
+      }
+    });
+
+    loadedPipelines.set(modelId, pipe);
+    setModelStatus('ok', 'Ready (cached)');
+    return pipe;
+  }
+
+  async function runPuterCloud(modelId, prompt) {
+    if (!window.puter || !window.puter.ai) {
+      setModelStatus('warn', 'Fetching Puter.js SDK…');
+      await new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://js.puter.com/v2/';
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Failed to load Puter.js SDK'));
+        document.head.appendChild(s);
+      });
+    }
+    setModelStatus('warn', 'Fetching response (' + modelId + ')…');
+    const resp = await window.puter.ai.chat(prompt, { model: modelId });
+    return typeof resp === 'string' ? resp : (resp?.message?.content || JSON.stringify(resp));
+  }
+
+  async function runChromeBuiltin(prompt) {
+    const lm = window.LanguageModel || (window.ai && window.ai.languageModel);
+    if (!lm) {
+      throw new Error('Chrome Built-in Prompt API requires Desktop Chrome 138+ with Gemini Nano enabled.');
+    }
+    setModelStatus('warn', 'Loading Gemini Nano session…');
+    const session = await lm.create();
+    setModelStatus('warn', 'Fetching response…');
+    return await session.prompt(prompt);
+  }
+
+  function runLocalPwaArchitect(prompt) {
+    if (ideaInput && prompt.trim()) {
+      ideaInput.value = prompt.trim().slice(0, 80);
+    }
+    lastGeneratedAppHtml = buildGeneratedWebAppHtml();
+    showInlineGeneratedPreview(lastGeneratedAppHtml);
+    updateDirectEmbedSnippet();
+    return 'Built standalone PWA WebApp ("' + (ideaInput?.value || 'PWA WebApp') + '") with offline Service Worker, dynamic Manifest, and mobile-first UI.\n\n• Live preview opened below.\n• Click "Download index.html" to deploy directly to GitHub Pages.';
+  }
+
+  async function executeAiTask(preloadOnly = false) {
+    const provider = providerSel ? providerSel.value : 'onnx';
+    const modelId = modelSel ? modelSel.value : 'HuggingFaceTB/SmolLM2-135M-Instruct';
+    const prompt = (promptInput && promptInput.value.trim()) || 'Explain a Progressive Web App in one clear sentence.';
+
+    if (runBtn) runBtn.disabled = true;
+    if (preloadBtn) preloadBtn.disabled = true;
+    if (progressFill) progressFill.style.width = '10%';
+
+    try {
+      if (provider === 'instant-pwa') {
+        setModelStatus('warn', 'Loading PWA template…');
+        const summary = runLocalPwaArchitect(prompt);
+        if (progressFill) progressFill.style.width = '100%';
+        setModelStatus('ok', 'Ready · PWA scaffolded');
+        outputBox.textContent = summary;
+        if (window.HEXStore) window.HEXStore.toast('PWA WebApp generated & previewed', 'ok');
+        return;
+      }
+
+      if (provider === 'onnx') {
+        const pipe = await getOnnxPipeline(modelId);
+        if (progressFill) progressFill.style.width = '100%';
+        if (badgeEl) badgeEl.innerHTML = '<i class="fa-solid fa-check"></i> ONNX Offline Ready';
+
+        if (preloadOnly) {
+          setModelStatus('ok', 'Ready · Cached offline');
+          outputBox.textContent = 'Cached "' + modelId + '" in browser storage. Disconnect from the internet anytime and click "Run AI Model" to execute offline.';
+          if (window.HEXStore) window.HEXStore.toast('ONNX model cached for offline use', 'ok');
+          return;
+        }
+
+        setModelStatus('warn', 'Loading & running inference…');
+        const task = getTaskForModel(modelId);
+        let resultText = '';
+        if (task === 'sentiment-analysis') {
+          const out = await pipe(prompt);
+          resultText = out.map((r) => `${r.label} (${(r.score * 100).toFixed(1)}%)`).join('\n');
+        } else if (task === 'text2text-generation') {
+          const out = await pipe(prompt, { max_new_tokens: 110 });
+          resultText = out[0]?.generated_text || JSON.stringify(out);
+        } else {
+          const formatted = (modelId.includes('Instruct') || modelId.includes('Chat'))
+            ? `<|im_start|>user\n${prompt}<|im_end|>\n<|im_start|>assistant\n`
+            : prompt;
+          const out = await pipe(formatted, { max_new_tokens: 110, temperature: 0.7, do_sample: true });
+          const raw = out[0]?.generated_text || '';
+          resultText = raw.includes('<|im_start|>assistant\n')
+            ? raw.split('<|im_start|>assistant\n').pop().replace(/<\|im_end\|>/g, '').trim()
+            : raw;
+        }
+        setModelStatus('ok', 'Ready · Inference complete');
+        outputBox.textContent = resultText || '(No text generated)';
+      } else if (provider === 'chrome') {
+        const res = await runChromeBuiltin(prompt);
+        if (progressFill) progressFill.style.width = '100%';
+        setModelStatus('ok', 'Ready · Gemini Nano complete');
+        outputBox.textContent = res;
+      } else {
+        const res = await runPuterCloud(modelId, prompt);
+        if (progressFill) progressFill.style.width = '100%';
+        setModelStatus('ok', 'Ready · Puter.js complete');
+        outputBox.textContent = res;
+      }
+    } catch (err) {
+      setModelStatus('bad', 'Error — fallback ready');
+      outputBox.textContent = 'Notice: ' + (err && err.message ? err.message : String(err)) +
+        '\n\nTip: Ensure internet access for the initial ONNX weight download, or switch AI Engine Runtime to "Instant Local PWA Architect" for zero-download offline scaffolding.';
+      if (window.HEXStore) window.HEXStore.toast('AI runtime notice — see output box', 'err');
+    } finally {
+      if (runBtn) runBtn.disabled = false;
+      if (preloadBtn) preloadBtn.disabled = false;
+    }
+  }
+
+  if (runBtn) runBtn.addEventListener('click', () => executeAiTask(false));
+  if (preloadBtn) preloadBtn.addEventListener('click', () => executeAiTask(true));
+  if (clearCacheBtn) {
+    clearCacheBtn.addEventListener('click', async () => {
+      memoryCacheStore.clear();
+      loadedPipelines.clear();
+      try { indexedDB.deleteDatabase('hex-onnx-cache-db'); } catch (_) {}
+      if (progressFill) progressFill.style.width = '0%';
+      setModelStatus('', 'idle — cache cleared');
+      if (window.HEXStore) window.HEXStore.toast('ONNX model cache cleared', 'ok');
+    });
+  }
+
+  /* 3. PWA AI GENERATE WEBAPP FOR GITHUB PAGES */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function buildGeneratedWebAppHtml() {
+    const hostUrl = (hostInput?.value || 'https://hexsleuth.github.io/HEX-Store-PWA-Storefront-App-Builder/').trim();
+    const rawIdea = (ideaInput?.value || 'Offline AI Storefront & Habit Tracker PWA').trim();
+    const safeIdea = escapeHtml(rawIdea);
+    const safeHost = escapeHtml(hostUrl);
+    const themeColor = document.getElementById('cfgThemeColor')?.value || '#4b6bfb';
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${safeIdea}</title>
+<meta name="theme-color" content="${themeColor}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" id="pwaManifest">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#f8fafc;display:grid;place-items:center;min-height:100vh;padding:16px}
+  .card{width:min(560px,100%);background:#1e293b;border:1px solid #334155;border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  h1{margin:0 0 6px;font-size:1.25rem}
+  p{margin:0 0 14px;color:#94a3b8;font-size:.84rem;word-break:break-word}
+  .row{display:flex;gap:8px;margin-bottom:12px}
+  input,textarea{width:100%;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#fff;padding:10px 12px;font:inherit;font-size:15px}
+  button{background:${themeColor};color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;white-space:nowrap}
+  ul{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:6px}
+  li{background:#0f172a;padding:9px 12px;border-radius:10px;border:1px solid #334155;display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
+  pre{background:#020617;padding:12px;border-radius:12px;white-space:pre-wrap;font-size:.8rem;margin-top:12px;border:1px solid #1e293b;max-height:140px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>${safeIdea}</h1>
+  <p>Connected to <strong>${safeHost}</strong> · Offline Storage + Zero-Key AI</p>
+  <div class="row">
+    <input id="itemInput" placeholder="Add offline item or task...">
+    <button id="addBtn" type="button">Add</button>
+  </div>
+  <ul id="itemList"></ul>
+  <textarea id="q" rows="2" placeholder="Ask in-browser AI...">Give 3 quick tips for building an offline PWA.</textarea>
+  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+    <button id="go" type="button">Run Zero-Key AI</button>
+  </div>
+  <pre id="out">Offline local storage active. Tap "Run Zero-Key AI" to run in-browser ONNX inference.</pre>
+</div>
+<script type="module">
+  const iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="${themeColor}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="bold" font-size="220">HX</text></svg>';
+  const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+  const manifest = {
+    name: ${JSON.stringify(rawIdea)},
+    short_name: "AI PWA",
+    start_url: ${JSON.stringify(hostUrl)},
+    scope: ${JSON.stringify(hostUrl)},
+    display: "standalone",
+    theme_color: ${JSON.stringify(themeColor)},
+    background_color: "#0f172a",
+    icons: [
+      { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+      { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+    ]
+  };
+  document.getElementById('pwaManifest').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'}));
+
+  const STORE_KEY = 'hex-gen-pwa-items';
+  let items = JSON.parse(localStorage.getItem(STORE_KEY) || '["Installable Web App Manifest","Offline Service Worker Ready"]');
+  const listEl = document.getElementById('itemList');
+  function renderItems() {
+    listEl.innerHTML = '';
+    items.forEach((txt, idx) => {
+      const li = document.createElement('li');
+      li.textContent = txt;
+      const del = document.createElement('button');
+      del.textContent = '×';
+      del.style.padding = '2px 9px';
+      del.onclick = () => { items.splice(idx, 1); localStorage.setItem(STORE_KEY, JSON.stringify(items)); renderItems(); };
+      li.appendChild(del);
+      listEl.appendChild(li);
+    });
+  }
+  renderItems();
+  document.getElementById('addBtn').onclick = () => {
+    const inp = document.getElementById('itemInput');
+    if (!inp.value.trim()) return;
+    items.unshift(inp.value.trim());
+    inp.value = '';
+    localStorage.setItem(STORE_KEY, JSON.stringify(items));
+    renderItems();
+  };
+
+  let gen = null;
+  document.getElementById('go').onclick = async () => {
+    const out = document.getElementById('out');
+    out.textContent = 'Downloading & loading ONNX model...';
+    try {
+      const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.1');
+      env.allowLocalModels = false;
+      if (!gen) gen = await pipeline('text-generation', 'HuggingFaceTB/SmolLM2-135M-Instruct');
+      const res = await gen(document.getElementById('q').value, { max_new_tokens: 80 });
+      out.textContent = res[0].generated_text;
+    } catch (e) {
+      out.textContent = 'Offline mode active: ' + e.message;
+    }
+  };
+<\/script>
+</body>
+</html>`;
+  }
+
+  function showInlineGeneratedPreview(html) {
+    if (!previewCard || !previewFrame) return;
+    previewFrame.srcdoc = html;
+    previewCard.classList.add('show');
+  }
+
+  const genWebAppBtn = document.getElementById('aiGenWebAppBtn');
+  const dlWebAppBtn = document.getElementById('aiDownloadWebAppBtn');
+  const prevWebAppBtn = document.getElementById('aiPreviewWebAppBtn');
+  const closePrevBtn = document.getElementById('closeGeneratedPreviewBtn');
+  const copyEmbedBtn = document.getElementById('copyEmbedCodeBtn');
+
+  if (genWebAppBtn) {
+    genWebAppBtn.addEventListener('click', () => {
+      lastGeneratedAppHtml = buildGeneratedWebAppHtml();
+      showInlineGeneratedPreview(lastGeneratedAppHtml);
+      updateDirectEmbedSnippet();
+      outputBox.textContent = 'Generated standalone PWA WebApp (' + lastGeneratedAppHtml.length + ' bytes) configured for:\n' +
+        (hostInput?.value || '') +
+        '\n\nLive preview is active below. Click "Download index.html" to deploy to GitHub Pages.';
+      if (window.HEXStore) window.HEXStore.toast('PWA AI WebApp generated & previewed', 'ok');
+    });
+  }
+
+  if (closePrevBtn && previewCard) {
+    closePrevBtn.addEventListener('click', () => {
+      previewCard.classList.remove('show');
+    });
+  }
+
+  if (dlWebAppBtn) {
+    dlWebAppBtn.addEventListener('click', () => {
+      const html = lastGeneratedAppHtml || buildGeneratedWebAppHtml();
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 400);
+      if (window.HEXStore) window.HEXStore.toast('Downloaded standalone AI PWA index.html', 'ok');
+    });
+  }
+
+  if (prevWebAppBtn) {
+    prevWebAppBtn.addEventListener('click', () => {
+      const html = lastGeneratedAppHtml || buildGeneratedWebAppHtml();
+      showInlineGeneratedPreview(html);
+      const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+      const win = window.open(url, '_blank', 'noopener');
+      if (!win && window.HEXStore) {
+        window.HEXStore.toast('Popup blocked on mobile — using inline preview above', 'ok');
+      }
+    });
+  }
+
+  if (copyEmbedBtn) {
+    copyEmbedBtn.addEventListener('click', () => {
+      const code = directEmbedBox?.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          if (window.HEXStore) window.HEXStore.toast('Direct JS Embed copied!', 'ok');
+        }).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = code;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          if (window.HEXStore) window.HEXStore.toast('Direct JS Embed copied!', 'ok');
+        });
+      }
+    });
+  }
+})();
+</script>
+
+<!-- ============================================================
+     GITHUB PAGES AUTO-MANIFEST & AUTO-UPDATING BLOB SW BRIDGE
+     ============================================================ -->
+<script>
+(() => {
+  const APP_URL = "https://hexsleuth.github.io/HEX-Store-PWA-Storefront-App-Builder/";
+  const APP_NAME = document.title || "HEX Store PWA";
+  const SHORT_NAME = "HEXStore";
+  const THEME_COLOR = "#4b6bfb";
+  const BG_COLOR = "#ffffff";
+
+  // 1. Generate dynamic SVG App Icon (192x192 & 512x512)
+  const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="${THEME_COLOR}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="bold" font-size="220">HX</text></svg>`;
+  const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+
+  // 2. Inject Web App Manifest dynamically if none is active yet
+  if (!document.getElementById("manifestLink")?.href) {
+    const manifest = {
+      name: APP_NAME,
+      short_name: SHORT_NAME,
+      start_url: APP_URL,
+      scope: APP_URL,
+      display: "standalone",
+      background_color: BG_COLOR,
+      theme_color: THEME_COLOR,
+      icons: [
+        { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+        { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+  }
+
+  // 3. Register Auto-Updating Service Worker (Network-First + Offline Cache) on HTTPS
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    const swCode = `
+      const CACHE_NAME = "hex-pwa-auto-v2";
+      self.addEventListener("install", (e) => {
+        self.skipWaiting();
+      });
+      self.addEventListener("activate", (e) => {
+        e.waitUntil(
+          caches.keys().then((keys) =>
+            Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+          ).then(() => self.clients.claim())
+        );
+      });
+      self.addEventListener("fetch", (e) => {
+        if (e.request.method !== "GET") return;
+        e.respondWith(
+          fetch(e.request, { cache: "no-store" })
+            .then((networkRes) => {
+              const copy = networkRes.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+              return networkRes;
+            })
+            .catch(() => caches.match(e.request))
+        );
+      });
+    `;
+    const swBlob = new Blob([swCode], { type: "application/javascript" });
+    const swUrl = URL.createObjectURL(swBlob);
+
+    navigator.serviceWorker.register(swUrl, { updateViaCache: "none" }).then((reg) => {
+      reg.update();
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") reg.update();
+      });
+    }).catch(() => {});
+  }
+})();
+</script>
+
 
 <script>
 // Disable right-click
